@@ -1,0 +1,506 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Match Inglés ⇄ Español</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1d2e;
+      --panel: #101826;
+      --card: #142136;
+      --accent: #1bd6a0;
+      --accent-2: #ffb347;
+      --text: #e9f1ff;
+      --muted: #92a4c0;
+      --border: #1f2d43;
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(120% 120% at 20% 20%, #16314d, #0b1420),
+                  linear-gradient(135deg, #0c1a2a 0%, #08101c 100%);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 32px 18px 48px;
+    }
+    .frame {
+      width: 1200px;
+      max-width: 100%;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 420px 1fr;
+      align-items: start;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      letter-spacing: -0.3px;
+    }
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; color: var(--muted); }
+    h3 { font-size: 16px; color: var(--muted); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    label { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(27,214,160,0.15); }
+    textarea { resize: vertical; min-height: 110px; }
+    .row { display: grid; gap: 12px; }
+    .row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #0c151f;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.15s ease, filter 0.15s;
+    }
+    button:active { transform: translateY(1px) scale(0.995); filter: brightness(0.97); }
+    .btn-primary { background: var(--accent); box-shadow: 0 8px 24px rgba(27,214,160,0.25); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .list {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      max-height: 300px;
+      overflow: auto;
+    }
+    .list-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      font-size: 14px;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(27,214,160,0.12);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.12s ease, transform 0.08s ease, background 0.12s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card.eng { border-color: rgba(27,214,160,0.3); }
+    .card.es { border-color: rgba(255,179,71,0.35); }
+    .card.selected { box-shadow: 0 0 0 2px var(--accent); }
+    .card.correct {
+      background: rgba(27,214,160,0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+      cursor: default;
+    }
+    .card.wrong {
+      background: rgba(255, 99, 99, 0.12);
+      border-color: #ff8787;
+    }
+    .subgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat { font-size: 14px; color: var(--muted); }
+    .stat strong { color: var(--text); }
+    @media (max-width: 1024px) {
+      .frame { grid-template-columns: 1fr; }
+      .board { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <section class="panel">
+      <h1>Gestor de palabras</h1>
+      <p class="muted">Agrega, revisa y limpia tu listado. Sin bases de datos, solo memoria del navegador.</p>
+      <div class="row two">
+        <div>
+          <label for="eng">Inglés</label>
+          <input id="eng" placeholder="apple" />
+        </div>
+        <div>
+          <label for="es">Español</label>
+          <input id="es" placeholder="manzana" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <button class="btn-primary" id="addBtn">Añadir palabra</button>
+        <button class="btn-ghost" id="clearBtn">Limpiar lista</button>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <label for="bulk">Pegado masivo (líneas: "apple,manzana" o "apple - manzana")</label>
+        <textarea id="bulk" placeholder="apple,manzana
+river,río
+cloud - nube"></textarea>
+        <button class="btn-ghost" id="bulkBtn">Agregar en lote</button>
+      </div>
+      <div class="header-row" style="margin-top:16px;">
+        <div class="pill">Total <strong id="count">0</strong></div>
+        <div class="muted">Consejo: usa 6-12 pares para una ronda fluida.</div>
+      </div>
+      <div class="list" id="wordList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="header-row">
+        <div>
+          <h1>Juego de relación</h1>
+          <h3>Empareja palabras en bloques de 5.</h3>
+        </div>
+        <button class="btn-ghost" id="newRoundBtn">Siguiente bloque</button>
+      </div>
+      <div class="subgrid" style="margin-top:10px;">
+        <div class="chip">Inglés</div>
+        <div class="chip" style="justify-self:end;">Español</div>
+      </div>
+      <div class="board" id="engBoard"></div>
+      <div class="board" id="esBoard"></div>
+      <div class="header-row" style="margin-top:10px;">
+        <div class="stat">Aciertos: <strong id="score">0</strong></div>
+        <div class="stat">Intentos: <strong id="tries">0</strong></div>
+      </div>
+      <p class="muted" style="margin-top:6px;">Tip: haz clic primero en inglés, luego su par en español. Al completar un bloque, aparece el siguiente.</p>
+    </section>
+  </div>
+
+  <script>
+    const CHUNK_SIZE = 5;
+    const STORAGE_KEY = 'wordPairs';
+    const initialWords = [
+      { eng: 'apple', es: 'manzana' },
+      { eng: 'river', es: 'río' },
+      { eng: 'cloud', es: 'nube' },
+      { eng: 'chair', es: 'silla' },
+      { eng: 'morning', es: 'mañana' },
+      { eng: 'strong', es: 'fuerte' },
+      { eng: 'window', es: 'ventana' },
+      { eng: 'forest', es: 'bosque' },
+      { eng: 'bright', es: 'brillante' },
+      { eng: 'quiet', es: 'silencioso' },
+    ];
+
+    const loadWords = () => {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [...initialWords];
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed
+            .filter(w => w && w.eng && w.es)
+            .map(w => ({ eng: String(w.eng), es: String(w.es) }));
+        }
+      } catch (e) {
+        console.warn('No se pudo leer localStorage, usando base inicial.');
+      }
+      return [...initialWords];
+    };
+
+    const saveWords = () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
+    };
+
+    const clearSavedWords = () => {
+      localStorage.removeItem(STORAGE_KEY);
+    };
+
+    let words = loadWords();
+    let shuffledWords = [];
+    let nextIndex = 0;
+    let round = [];
+    let selection = { eng: null, es: null };
+    let score = 0, tries = 0;
+
+    const els = {
+      eng: document.getElementById('eng'),
+      es: document.getElementById('es'),
+      bulk: document.getElementById('bulk'),
+      bulkBtn: document.getElementById('bulkBtn'),
+      addBtn: document.getElementById('addBtn'),
+      clearBtn: document.getElementById('clearBtn'),
+      wordList: document.getElementById('wordList'),
+      count: document.getElementById('count'),
+      engBoard: document.getElementById('engBoard'),
+      esBoard: document.getElementById('esBoard'),
+      score: document.getElementById('score'),
+      tries: document.getElementById('tries'),
+      newRoundBtn: document.getElementById('newRoundBtn'),
+    };
+
+    const shuffle = arr => arr.map(v => ({ v, r: Math.random() }))
+                              .sort((a, b) => a.r - b.r)
+                              .map(x => x.v);
+
+    const resetSequence = () => {
+      shuffledWords = shuffle(words);
+      nextIndex = 0;
+    };
+
+    const ensureSequence = () => {
+      if (!shuffledWords.length || nextIndex >= shuffledWords.length) {
+        resetSequence();
+      }
+    };
+
+    const renderList = () => {
+      els.count.textContent = words.length;
+      els.wordList.innerHTML = '';
+      if (!words.length) {
+        els.wordList.innerHTML = '<div class="list-item muted">Añade palabras para comenzar.</div>';
+        return;
+      }
+      words.forEach((w, idx) => {
+        const row = document.createElement('div');
+        row.className = 'list-item';
+        row.innerHTML = `
+          <span class="tag">${w.eng}</span>
+          <span>${w.es}</span>
+          <button class="btn-ghost" data-idx="${idx}" style="padding:8px 10px;">Quitar</button>
+        `;
+        row.querySelector('button').onclick = () => {
+          words.splice(idx, 1);
+          saveWords();
+          resetSequence();
+          renderList();
+          prepareRound();
+        };
+        els.wordList.appendChild(row);
+      });
+    };
+
+    const resetGameStats = () => {
+      score = 0;
+      tries = 0;
+      els.score.textContent = score;
+      els.tries.textContent = tries;
+    };
+
+    const prepareRound = () => {
+      if (words.length < 2) {
+        els.engBoard.innerHTML = '<div class="card">Añade 2+ palabras</div>';
+        els.esBoard.innerHTML = '';
+        resetGameStats();
+        return;
+      }
+      ensureSequence();
+      round = shuffledWords.slice(nextIndex, nextIndex + CHUNK_SIZE);
+      nextIndex += CHUNK_SIZE;
+      if (!round.length) {
+        resetSequence();
+        round = shuffledWords.slice(0, CHUNK_SIZE);
+        nextIndex = CHUNK_SIZE;
+      }
+      renderBoards();
+      resetGameStats();
+    };
+
+    const renderBoards = () => {
+      els.engBoard.innerHTML = '';
+      els.esBoard.innerHTML = '';
+      selection = { eng: null, es: null };
+
+      shuffle(round).forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card eng';
+        card.textContent = item.eng;
+        card.onclick = () => selectCard('eng', item.eng, card);
+        els.engBoard.appendChild(card);
+      });
+
+      shuffle(round).forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card es';
+        card.textContent = item.es;
+        card.onclick = () => selectCard('es', item.eng, card);
+        els.esBoard.appendChild(card);
+      });
+    };
+
+    const clearHighlights = () => {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('selected','wrong'));
+    };
+
+    const selectCard = (type, engKey, cardEl) => {
+      if (cardEl.classList.contains('correct')) return;
+      if (selection[type]?.el === cardEl) return;
+
+      selection[type] = { key: engKey, el: cardEl };
+      clearHighlights();
+      Object.values(selection).forEach(sel => sel && sel.el.classList.add('selected'));
+
+      if (selection.eng && selection.es) {
+        tries++;
+        els.tries.textContent = tries;
+        const match = selection.eng.key === selection.es.key;
+        if (match) {
+          selection.eng.el.classList.add('correct');
+          selection.es.el.classList.add('correct');
+          selection = { eng: null, es: null };
+          score++;
+          els.score.textContent = score;
+          if (score === round.length) {
+            setTimeout(() => prepareRound(), 300);
+          }
+        } else {
+          selection.eng.el.classList.add('wrong');
+          selection.es.el.classList.add('wrong');
+          setTimeout(() => {
+            clearHighlights();
+            selection = { eng: null, es: null };
+          }, 650);
+        }
+      }
+    };
+
+    const parseLine = (line) => {
+      const parts = line.split(/,|\s*-\s*/);
+      if (parts.length < 2) return null;
+      const eng = parts[0].trim();
+      const es = parts.slice(1).join(' ').trim();
+      if (!eng || !es) return null;
+      return { eng, es };
+    };
+
+    els.bulkBtn.onclick = () => {
+      const raw = els.bulk.value;
+      if (!raw.trim()) return alert('Pega al menos una línea.');
+      const lines = raw.split(/\n+/);
+      const existing = new Set(words.map(w => w.eng.toLowerCase()));
+      const newWords = [];
+      let skippedInvalid = 0;
+      let skippedExisting = 0;
+
+      lines.forEach(line => {
+        const parsed = parseLine(line.trim());
+        if (!parsed) { skippedInvalid++; return; }
+        const key = parsed.eng.toLowerCase();
+        if (existing.has(key)) { skippedExisting++; return; }
+        existing.add(key);
+        newWords.push(parsed);
+      });
+
+      if (!newWords.length) {
+        return alert('No se añadieron palabras nuevas. Revisa si ya existen o el formato.');
+      }
+
+      words.push(...newWords);
+      els.bulk.value = '';
+      saveWords();
+      resetSequence();
+      renderList();
+      prepareRound();
+
+      alert(`Añadidas: ${newWords.length}\nDuplicadas ignoradas: ${skippedExisting}\nLíneas inválidas: ${skippedInvalid}`);
+    };
+
+    els.addBtn.onclick = () => {
+      const eng = els.eng.value.trim();
+      const es = els.es.value.trim();
+      if (!eng || !es) return alert('Completa ambos campos.');
+      if (words.some(w => w.eng.toLowerCase() === eng.toLowerCase())) {
+        return alert('Esa palabra en inglés ya existe en la lista.');
+      }
+      words.push({ eng, es });
+      els.eng.value = '';
+      els.es.value = '';
+      saveWords();
+      resetSequence();
+      renderList();
+      prepareRound();
+    };
+
+    els.clearBtn.onclick = () => {
+      if (!words.length) return;
+      if (confirm('¿Vaciar la lista de palabras?')) {
+        words = [];
+        clearSavedWords();
+        resetSequence();
+        renderList();
+        prepareRound();
+      }
+    };
+
+    els.newRoundBtn.onclick = () => prepareRound();
+
+    renderList();
+    resetSequence();
+    prepareRound();
+  </script>
+</body>
+</html>
